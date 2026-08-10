@@ -5,8 +5,6 @@ EXPERIMENT RESULTS SUMMARY — Closure
                           Method  Runs            APFD       APFD_Range Sig_Time Emb_Time Prior_Time Total_Time
           FALCON-codebert-cosine     1 0.7133 ± 0.0000 [0.7133, 0.7133]    48.34     0.00      37.31      85.65
        FALCON-codebert-euclidean     1 0.6810 ± 0.0000 [0.6810, 0.6810]     0.00     0.00      34.11      34.11
-        FALCON-codexembed-cosine     1 0.6954 ± 0.0000 [0.6954, 0.6954]   135.45     0.00      31.77     167.22
-     FALCON-codexembed-euclidean     1 0.6621 ± 0.0000 [0.6621, 0.6621]     0.00     0.00      30.67      30.67
      FALCON-graphcodebert-cosine     1 0.6709 ± 0.0000 [0.6709, 0.6709]    48.27     0.00      35.16      83.43
   FALCON-graphcodebert-euclidean     1 0.6601 ± 0.0000 [0.6601, 0.6601]     0.00     0.00      32.47      32.47
        FALCON-starencoder-cosine     1 0.6855 ± 0.0000 [0.6855, 0.6855]    46.73     0.00      35.19      81.92
@@ -18,24 +16,20 @@ EXPERIMENT RESULTS SUMMARY — Closure
                         FAST-one    50 0.6218 ± 0.0119 [0.5781, 0.6596]     6.04     0.00       1.13       7.18
                          FAST-pw    50 0.6196 ± 0.0179 [0.5772, 0.6663]     6.05     0.00      21.11      27.16
                        FAST-sqrt    50 0.6210 ± 0.0147 [0.5808, 0.6591]     6.02     0.00       0.12       6.14
-        GRAPHCUT-codebert-cosine     1 0.5360 ± 0.0000 [0.5360, 0.5360]     0.00     0.00    1151.80    1151.80
-     GRAPHCUT-codebert-euclidean     1 0.5789 ± 0.0000 [0.5789, 0.5789]     0.00     0.00     642.38     642.38
-      GRAPHCUT-codexembed-cosine     1 0.6012 ± 0.0000 [0.6012, 0.6012]     0.00     0.00     930.48     930.48
-   GRAPHCUT-codexembed-euclidean     1 0.5976 ± 0.0000 [0.5976, 0.5976]     0.00     0.00    2134.84    2134.84
-   GRAPHCUT-graphcodebert-cosine     1 0.5257 ± 0.0000 [0.5257, 0.5257]     0.00     0.00     718.63     718.63
-GRAPHCUT-graphcodebert-euclidean     1 0.5898 ± 0.0000 [0.5898, 0.5898]     0.00     0.00     692.23     692.23
-     GRAPHCUT-starencoder-cosine     1 0.5610 ± 0.0000 [0.5610, 0.5610]     0.00     0.00    1769.91    1769.91
-  GRAPHCUT-starencoder-euclidean     1 0.5549 ± 0.0000 [0.5549, 0.5549]     0.00     0.00     688.36     688.36
-       GRAPHCUT-unixcoder-cosine     1 0.5826 ± 0.0000 [0.5826, 0.5826]     0.00     0.00     442.33     442.33
-    GRAPHCUT-unixcoder-euclidean     1 0.5662 ± 0.0000 [0.5662, 0.5662]     0.00     0.00     647.99     647.99
-          LOGDET-codebert-cosine     1 0.6834 ± 0.0000 [0.6834, 0.6834]     0.00     0.00     343.96     343.96
-       LOGDET-codebert-euclidean     1 0.7027 ± 0.0000 [0.7027, 0.7027]     0.00     0.00    1186.54    1186.54
-        LOGDET-codexembed-cosine     1 0.6981 ± 0.0000 [0.6981, 0.6981]     0.00     0.00     529.64     529.64
-     LOGDET-codexembed-euclidean     1 0.7507 ± 0.0000 [0.7507, 0.7507]     0.00     0.00    1147.96    1147.96
-     LOGDET-graphcodebert-cosine     1 0.6850 ± 0.0000 [0.6850, 0.6850]     0.00     0.00     363.25     363.25
-  LOGDET-graphcodebert-euclidean     1 0.6783 ± 0.0000 [0.6783, 0.6783]     0.00     0.00    1188.85    1188.85
-       LOGDET-starencoder-cosine     1 0.6786 ± 0.0000 [0.6786, 0.6786]     0.00     0.00     361.70     361.70
-    LOGDET-starencoder-euclidean     1 0.6954 ± 0.0000 [0.6954, 0.6954]     0.00     0.00    1077.76    1077.76
-         LOGDET-unixcoder-cosine     1 0.6780 ± 0.0000 [0.6780, 0.6780]     0.00     0.00     454.37     454.37
-      LOGDET-unixcoder-euclidean     1 0.7346 ± 0.0000 [0.7346, 0.7346]     0.00     0.00    1235.13    1235.13
+        GRAPHCUT-codebert-cosine     1 0.4859 ± 0.0000 [0.4859, 0.4859]     0.00     0.00     462.54     462.54
+     GRAPHCUT-codebert-euclidean     1 0.4869 ± 0.0000 [0.4869, 0.4869]     0.00     0.00     222.05     222.05
+   GRAPHCUT-graphcodebert-cosine     1 0.5175 ± 0.0000 [0.5175, 0.5175]     0.00     0.00     302.96     302.96
+GRAPHCUT-graphcodebert-euclidean     1 0.5210 ± 0.0000 [0.5210, 0.5210]     0.00     0.00     240.49     240.49
+     GRAPHCUT-starencoder-cosine     1 0.5457 ± 0.0000 [0.5457, 0.5457]     0.00     0.00     751.26     751.26
+  GRAPHCUT-starencoder-euclidean     1 0.5474 ± 0.0000 [0.5474, 0.5474]     0.00     0.00     234.48     234.48
+       GRAPHCUT-unixcoder-cosine     1 0.5570 ± 0.0000 [0.5570, 0.5570]     0.00     0.00     284.74     284.74
+    GRAPHCUT-unixcoder-euclidean     1 0.5339 ± 0.0000 [0.5339, 0.5339]     0.00     0.00     304.84     304.84
+          LOGDET-codebert-cosine     1 0.6896 ± 0.0000 [0.6896, 0.6896]     0.00     0.00     277.48     277.48
+       LOGDET-codebert-euclidean     1 0.6996 ± 0.0000 [0.6996, 0.6996]     0.00     0.00     324.01     324.01
+     LOGDET-graphcodebert-cosine     1 0.6653 ± 0.0000 [0.6653, 0.6653]     0.00     0.00     286.13     286.13
+  LOGDET-graphcodebert-euclidean     1 0.6690 ± 0.0000 [0.6690, 0.6690]     0.00     0.00     310.33     310.33
+       LOGDET-starencoder-cosine     1 0.6358 ± 0.0000 [0.6358, 0.6358]     0.00     0.00     305.44     305.44
+    LOGDET-starencoder-euclidean     1 0.6799 ± 0.0000 [0.6799, 0.6799]     0.00     0.00     300.44     300.44
+         LOGDET-unixcoder-cosine     1 0.7120 ± 0.0000 [0.7120, 0.7120]     0.00     0.00     366.31     366.31
+      LOGDET-unixcoder-euclidean     1 0.7229 ± 0.0000 [0.7229, 0.7229]     0.00     0.00     377.36     377.36
 ========================================================================================================================
