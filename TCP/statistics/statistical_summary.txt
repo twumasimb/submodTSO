@@ -1,0 +1,148 @@
+==========================================================================================
+Statistical Significance Analysis: Submodular TCP Methods (unixcoder-cosine) vs FAST-log
+==========================================================================================
+
+Methodology:
+  - Embedding: unixcoder-cosine
+  - Baseline: FAST-log (10000 bootstrap resamples of the median)
+  - Confidence level: 95%
+  - Multiple comparison correction: Holm-Bonferroni (per project)
+  - Effect size: Cliff's delta (negligible < 0.147, small < 0.33, medium < 0.474, large >= 0.474)
+
+------------------------------------------------------------------------------------------
+Project: Chart
+FAST-log baseline: median = 0.6367, 95% CI = [0.6289, 0.6440], n = 50
+------------------------------------------------------------------------------------------
+
+  Method     Embedding                    APFD     p-value    Sig.   delta    Effect       Dir.  
+  --------------------------------------------------------------------------------------
+  FALCON     unixcoder-cosine             0.7263   0.0001     yes     0.920  large        +     
+  LOGDET     unixcoder-cosine             0.7288   0.0001     yes     0.920  large        +     
+  GRAPHCUT   unixcoder-cosine             0.5360   0.0001     yes    -0.920  large        -     
+
+  FALCON: 1/1 significant, 1/1 outperform FAST-log
+  LOGDET: 1/1 significant, 1/1 outperform FAST-log
+  GRAPHCUT: 1/1 significant, 0/1 outperform FAST-log
+
+------------------------------------------------------------------------------------------
+Project: Closure
+FAST-log baseline: median = 0.6257, 95% CI = [0.6212, 0.6353], n = 50
+------------------------------------------------------------------------------------------
+
+  Method     Embedding                    APFD     p-value    Sig.   delta    Effect       Dir.  
+  --------------------------------------------------------------------------------------
+  FALCON     unixcoder-cosine             0.7002   0.0001     yes     1.000  large        +     
+  LOGDET     unixcoder-cosine             0.7120   0.0001     yes     1.000  large        +     
+  GRAPHCUT   unixcoder-cosine             0.5570   0.0001     yes    -1.000  large        -     
+
+  FALCON: 1/1 significant, 1/1 outperform FAST-log
+  LOGDET: 1/1 significant, 1/1 outperform FAST-log
+  GRAPHCUT: 1/1 significant, 0/1 outperform FAST-log
+
+------------------------------------------------------------------------------------------
+Project: Lang
+FAST-log baseline: median = 0.5285, 95% CI = [0.5105, 0.5511], n = 50
+------------------------------------------------------------------------------------------
+
+  Method     Embedding                    APFD     p-value    Sig.   delta    Effect       Dir.  
+  --------------------------------------------------------------------------------------
+  FALCON     unixcoder-cosine             0.7543   0.0001     yes     1.000  large        +     
+  LOGDET     unixcoder-cosine             0.7417   0.0001     yes     1.000  large        +     
+  GRAPHCUT   unixcoder-cosine             0.4390   0.0001     yes    -0.920  large        -     
+
+  FALCON: 1/1 significant, 1/1 outperform FAST-log
+  LOGDET: 1/1 significant, 1/1 outperform FAST-log
+  GRAPHCUT: 1/1 significant, 0/1 outperform FAST-log
+
+------------------------------------------------------------------------------------------
+Project: Math
+FAST-log baseline: median = 0.5482, 95% CI = [0.5271, 0.5687], n = 50
+------------------------------------------------------------------------------------------
+
+  Method     Embedding                    APFD     p-value    Sig.   delta    Effect       Dir.  
+  --------------------------------------------------------------------------------------
+  FALCON     unixcoder-cosine             0.6224   0.0001     yes     0.840  large        +     
+  LOGDET     unixcoder-cosine             0.6052   0.0001     yes     0.680  large        +     
+  GRAPHCUT   unixcoder-cosine             0.5427   0.6776     no     -0.040  negligible   -     
+
+  FALCON: 1/1 significant, 1/1 outperform FAST-log
+  LOGDET: 1/1 significant, 1/1 outperform FAST-log
+  GRAPHCUT: 0/1 significant, 0/1 outperform FAST-log
+
+------------------------------------------------------------------------------------------
+Project: Mockito
+FAST-log baseline: median = 0.6637, 95% CI = [0.6458, 0.6852], n = 50
+------------------------------------------------------------------------------------------
+
+  Method     Embedding                    APFD     p-value    Sig.   delta    Effect       Dir.  
+  --------------------------------------------------------------------------------------
+  FALCON     unixcoder-cosine             0.7362   0.0001     yes     0.840  large        +     
+  LOGDET     unixcoder-cosine             0.7297   0.0001     yes     0.840  large        +     
+  GRAPHCUT   unixcoder-cosine             0.5946   0.0001     yes    -0.880  large        -     
+
+  FALCON: 1/1 significant, 1/1 outperform FAST-log
+  LOGDET: 1/1 significant, 1/1 outperform FAST-log
+  GRAPHCUT: 1/1 significant, 0/1 outperform FAST-log
+
+------------------------------------------------------------------------------------------
+Project: Time
+FAST-log baseline: median = 0.6309, 95% CI = [0.6156, 0.6474], n = 50
+------------------------------------------------------------------------------------------
+
+  Method     Embedding                    APFD     p-value    Sig.   delta    Effect       Dir.  
+  --------------------------------------------------------------------------------------
+  FALCON     unixcoder-cosine             0.7944   0.0001     yes     1.000  large        +     
+  LOGDET     unixcoder-cosine             0.8180   0.0001     yes     1.000  large        +     
+  GRAPHCUT   unixcoder-cosine             0.4846   0.0001     yes    -1.000  large        -     
+
+  FALCON: 1/1 significant, 1/1 outperform FAST-log
+  LOGDET: 1/1 significant, 1/1 outperform FAST-log
+  GRAPHCUT: 1/1 significant, 0/1 outperform FAST-log
+
+==========================================================================================
+Cross-Project Summary
+==========================================================================================
+
+  Significant comparisons (Holm-Bonferroni corrected, alpha = 0.05):
+
+  Method    Chart       Closure     Lang        Math        Mockito     Time        Total       
+  ----------------------------------------------------------------------------------------------
+  FALCON    1/1         1/1         1/1         1/1         1/1         1/1         6/6         
+  LOGDET    1/1         1/1         1/1         1/1         1/1         1/1         6/6         
+  GRAPHCUT  1/1         1/1         1/1         0/1         1/1         1/1         5/6         
+
+  Advantage over FAST-log (method APFD > FAST-log median):
+
+  Method    Chart       Closure     Lang        Math        Mockito     Time        Total       
+  ----------------------------------------------------------------------------------------------
+  FALCON    1/1         1/1         1/1         1/1         1/1         1/1         6/6         
+  LOGDET    1/1         1/1         1/1         1/1         1/1         1/1         6/6         
+  GRAPHCUT  0/1         0/1         0/1         0/1         0/1         0/1         0/6         
+
+==========================================================================================
+Grand Summary
+==========================================================================================
+
+  FALCON vs FAST-log:
+    Configurations tested:  6
+    Significant (corrected): 6/6 (100.0%)
+    Outperforms FAST-log:    6/6 (100.0%)
+    Median Cliff's delta:    0.960 (large)
+    Mean APFD:               0.7223
+
+  LOGDET vs FAST-log:
+    Configurations tested:  6
+    Significant (corrected): 6/6 (100.0%)
+    Outperforms FAST-log:    6/6 (100.0%)
+    Median Cliff's delta:    0.960 (large)
+    Mean APFD:               0.7226
+
+  GRAPHCUT vs FAST-log:
+    Configurations tested:  6
+    Significant (corrected): 5/6 (83.3%)
+    Outperforms FAST-log:    0/6 (0.0%)
+    Median Cliff's delta:    -0.920 (large)
+    Mean APFD:               0.5257
+
+  FAST-log mean median APFD across projects: 0.6056
+
