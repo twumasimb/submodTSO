@@ -1,5 +1,5 @@
 
-RQ1: APFD by Submodular Method × Similarity Measure (UniXcoder)
+APFD by Submodular Objective × Similarity Measure (UniXcoder)
 ============================================================================
 
            |          FL         |       Log-Det       |          GC        

@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """
-Generate RQ1 table (txt) – UniXcoder embedding across
-3 submodular methods × 2 similarity measures × 6 projects.
+Generate submodular objectives comparison table (txt) – UniXcoder embedding
+across 3 submodular methods × 2 similarity measures × 6 projects.
+
+This table compares the three submodular objectives (Facility Location,
+Log-Determinant, Graph-Cut) using UniXcoder embeddings with both cosine
+and Euclidean similarity metrics.
 """
 
 import pathlib
@@ -10,7 +14,7 @@ import statistics
 
 ROOT = pathlib.Path(__file__).resolve().parent
 CSV_PATH = ROOT / "output" / "comprehensive_results_all_projects.csv"
-OUT_PATH = ROOT / "plots" / "rq1_table.txt"
+OUT_PATH = ROOT / "plots" / "submodular_objectives_table.txt"
 
 PROJECTS   = ["Chart", "Closure", "Lang", "Math", "Mockito", "Time"]
 ALGORITHMS = ["FALCON", "LOGDET", "GRAPHCUT"]
@@ -92,7 +96,7 @@ def generate_rq1_table():
 
     lines = []
     lines.append("")
-    lines.append("RQ1: APFD by Submodular Method × Similarity Measure (UniXcoder)")
+    lines.append("APFD by Submodular Objective × Similarity Measure (UniXcoder)")
     lines.append("=" * len(separator))
     lines.append("")
     lines.append(header_algo)

@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 """
-Regenerates the four "PLOTTING RESULT" figures from z_notebook.ipynb, but
+Regenerates the "PLOTTING RESULT" figures from z_notebook.ipynb, but
 reads every number from output/comprehensive_results_all_projects.csv instead
 of the literals that were copy-pasted into the notebook cells.
 
-  RQ1  – FAST-log vs. the best FALCON variant, per project
-  RQ2  – Runtime vs. effectiveness trade-off, all methods
-  RQ3a – FALCON (cosine) effectiveness heatmap: embedding model x project
-  RQ3b – Cosine vs. Euclidean median APFD per embedding model
+Research Questions (per paper):
+  RQ1    – Representation: embedding model × similarity metric comparison
+  RQ3.1  – TCP Effectiveness: FAST-log vs. SubmodTSO, per project
+
+Additional analyses:
+  - Runtime vs. effectiveness trade-off, all methods
+  - FALCON (cosine) effectiveness heatmap: embedding model x project
+  - Cosine vs. Euclidean median APFD per embedding model
 
 "Best" / "overall" values are derived from the data (median across the six
 Defects4J projects), not hardcoded, so the figures update automatically when
@@ -73,8 +77,8 @@ def model_label(model):
     return MODEL_LABELS.get(model, model)
 
 
-# ── RQ1: FAST-log vs. best FALCON variant, per project ────────────────────
-def plot_rq1(df):
+# ── RQ3.1: FAST-log vs. best FALCON variant, per project ──────────────────
+def plot_rq3_1_effectiveness(df):
     falcon = df[df["algorithm"] == "FALCON"]
 
     # Pick the (model, metric) combo with the highest median APFD across projects.
@@ -107,12 +111,12 @@ def plot_rq1(df):
                  ha="center", va="bottom", fontsize=9, color="#2980B9", fontweight="bold")
 
     plt.tight_layout()
-    fig.savefig(OUT / "rq1_per_project_comparison.pdf", dpi=300, bbox_inches="tight")
+    fig.savefig(OUT / "rq3_1_per_project_comparison.pdf", dpi=300, bbox_inches="tight")
     plt.close(fig)
-    print(f"Saved {OUT / 'rq1_per_project_comparison.pdf'}  (best FALCON variant: {best_label})")
+    print(f"Saved {OUT / 'rq3_1_per_project_comparison.pdf'}  (best FALCON variant: {best_label})")
 
 
-# ── RQ1b: embedding model x similarity measure comparison, per algorithm ──
+# ── RQ1: embedding model x similarity measure comparison, per algorithm ───
 def plot_rq1_embedding_comparison(df):
     submod = df[df["Type"] == "Submodular-Emb"]
 
@@ -254,8 +258,8 @@ def plot_rq2(rq2_df):
     print(f"Saved {OUT / 'rq2_runtime_vs_apfd.pdf'}")
 
 
-# ── RQ3a: FALCON-cosine heatmap (embedding model x project) ──────────────
-def plot_rq3_heatmap(df):
+# ── RQ1: FALCON-cosine heatmap (embedding model x project) ────────────────
+def plot_rq1_heatmap(df):
     falcon_cos = df[(df["algorithm"] == "FALCON") & (df["Metric"] == "cosine")]
     pivot = falcon_cos.pivot(index="model", columns="Project", values="apfd")
     pivot = pivot[PROJECTS]
@@ -270,13 +274,13 @@ def plot_rq3_heatmap(df):
     ax.set_ylabel("Embedding Model", fontsize=12)
 
     plt.tight_layout()
-    fig.savefig(OUT / "rq3_embedding_heatmap.pdf", dpi=300, bbox_inches="tight")
+    fig.savefig(OUT / "rq1_embedding_heatmap.pdf", dpi=300, bbox_inches="tight")
     plt.close(fig)
-    print(f"Saved {OUT / 'rq3_embedding_heatmap.pdf'}")
+    print(f"Saved {OUT / 'rq1_embedding_heatmap.pdf'}")
 
 
-# ── RQ3b: cosine vs. euclidean median APFD per embedding model ───────────
-def plot_rq3_cosine_vs_euclidean(rq2_df):
+# ── RQ1: cosine vs. euclidean median APFD per embedding model ─────────────
+def plot_rq1_cosine_vs_euclidean(rq2_df):
     falcon = rq2_df[rq2_df["family"] == "FALCON"].copy()
     falcon["model"] = falcon["method"].str.replace("FALCON-", "", regex=False) \
         .str.rsplit("-", n=1).str[0]
@@ -318,19 +322,19 @@ def plot_rq3_cosine_vs_euclidean(rq2_df):
             ax.plot([i - width / 2], [cos + 0.005], marker="*", color="gold", markersize=15)
 
     plt.tight_layout()
-    fig.savefig(OUT / "rq3_cosine_vs_euclidean.pdf", dpi=300, bbox_inches="tight")
+    fig.savefig(OUT / "rq1_cosine_vs_euclidean.pdf", dpi=300, bbox_inches="tight")
     plt.close(fig)
-    print(f"Saved {OUT / 'rq3_cosine_vs_euclidean.pdf'}")
+    print(f"Saved {OUT / 'rq1_cosine_vs_euclidean.pdf'}")
 
 
 def main():
     df = load_data()
-    plot_rq1(df)
+    plot_rq3_1_effectiveness(df)
     plot_rq1_embedding_comparison(df)
     rq2_df = build_rq2_table(df)
     plot_rq2(rq2_df)
-    plot_rq3_heatmap(df)
-    plot_rq3_cosine_vs_euclidean(rq2_df)
+    plot_rq1_heatmap(df)
+    plot_rq1_cosine_vs_euclidean(rq2_df)
 
 
 if __name__ == "__main__":

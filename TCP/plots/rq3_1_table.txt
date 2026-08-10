@@ -1,5 +1,5 @@
 
-RQ3: submodTSO (UniXcoder, Cosine) vs FAST variants — Median APFD
+RQ3.1: submodTSO (UniXcoder, Cosine) vs FAST variants — Median APFD
 ==================================================================================================
 
            |    FL    | Log-Det  |    GC    |                     FAST                    

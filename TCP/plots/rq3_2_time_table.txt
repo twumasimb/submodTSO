@@ -1,5 +1,5 @@
 
-RQ3: submodTSO (UniXcoder, Cosine) vs FAST variants — Median Prioritization Time (s)
+RQ3.2: submodTSO (UniXcoder, Cosine) vs FAST variants — Median Prioritization Time (s)
 ==================================================================================================================
 
            |     FL     |  Log-Det   |     GC     |                              FAST                             

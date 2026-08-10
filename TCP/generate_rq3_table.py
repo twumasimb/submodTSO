@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """
-Generate RQ3 table – submodTSO (UniXcoder + Cosine) vs all FAST variants.
+Generate RQ3.1 table – submodTSO (UniXcoder + Cosine) vs all FAST variants.
+
+RQ3.1: How fast does a test suite prioritized using SubmodTSO detect faults
+compared to state-of-the-art test case prioritization methods?
 
 Columns:
   submodTSO:  Facility Loc., Log Det., Graph Cut  (single-run APFD, unixcoder+cosine)
@@ -15,7 +18,7 @@ import statistics
 
 ROOT = pathlib.Path(__file__).resolve().parent
 CSV_PATH = ROOT / "output" / "comprehensive_results_all_projects.csv"
-OUT_PATH = ROOT / "plots" / "rq3_table.txt"
+OUT_PATH = ROOT / "plots" / "rq3_1_table.txt"
 
 PROJECTS = ["Chart", "Closure", "Lang", "Math", "Mockito", "Time"]
 
@@ -126,7 +129,7 @@ def generate_rq3_table():
 
     lines = []
     lines.append("")
-    lines.append("RQ3: submodTSO (UniXcoder, Cosine) vs FAST variants — Median APFD")
+    lines.append("RQ3.1: submodTSO (UniXcoder, Cosine) vs FAST variants — Median APFD")
     lines.append("=" * len(separator))
     lines.append("")
     lines.append(header_group)

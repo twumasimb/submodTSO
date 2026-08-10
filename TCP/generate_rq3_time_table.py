@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """
-Generate RQ3 prioritization-time table – submodTSO (UniXcoder + Cosine)
+Generate RQ3.2 prioritization-time table – submodTSO (UniXcoder + Cosine)
 vs all FAST variants.
+
+RQ3.2: How long does SubmodTSO take to prioritize a test suite compared with
+state-of-the-art test case prioritization methods?
 
 Columns:
   submodTSO:  Facility Loc., Log Det., Graph Cut  (single-run time, unixcoder+cosine)
@@ -15,7 +18,7 @@ import csv
 import statistics
 
 ROOT = pathlib.Path(__file__).resolve().parent
-OUT_PATH = ROOT / "plots" / "rq3_time_table.txt"
+OUT_PATH = ROOT / "plots" / "rq3_2_time_table.txt"
 
 PROJECTS = ["Chart", "Closure", "Lang", "Math", "Mockito", "Time"]
 
@@ -135,7 +138,7 @@ def generate_rq3_time_table():
 
     lines = []
     lines.append("")
-    lines.append("RQ3: submodTSO (UniXcoder, Cosine) vs FAST variants "
+    lines.append("RQ3.2: submodTSO (UniXcoder, Cosine) vs FAST variants "
                  "— Median Prioritization Time (s)")
     lines.append("=" * len(separator))
     lines.append("")

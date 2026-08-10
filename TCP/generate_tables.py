@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """
-Generate all RQ tables (RQ1, RQ3 APFD, RQ3 prioritization time) in one run.
+Generate all analysis tables in one run:
+- Submodular objectives comparison table
+- RQ3.1: TCP effectiveness (APFD comparison with FAST)
+- RQ3.2: TCP efficiency (prioritization time comparison)
 """
 
 from generate_rq1_table import generate_rq1_table
