@@ -1,0 +1,17 @@
+project,run,fdr_run,avg_time_run
+Chart,1,0.9231,18.6952
+Cli,1,0.8718,2.1736
+Codec,1,0.9444,3.6583
+Collections,1,1.0,10.0567
+Compress,1,0.7447,3.8599
+Csv,1,0.75,1.609
+Gson,1,0.8333,9.3166
+JacksonCore,1,0.6154,3.1748
+JacksonDatabind,1,0.7411,17.913
+JacksonXml,1,0.8333,1.3183
+Jsoup,1,0.6559,4.3541
+JxPath,1,0.9091,2.2304
+Lang,1,0.9531,17.8142
+Math,1,0.8302,21.1855
+Mockito,1,0.7895,11.7235
+Time,1,0.9231,42.5962
