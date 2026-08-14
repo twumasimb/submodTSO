@@ -2,7 +2,7 @@
 
 This is the replication package for **STM (Submodular Test Minimization)**, a black-box, similarity-based test suite minimization approach that selects a representative subset of test cases by maximizing a submodular set function (Facility Location, Log-Determinant, or Graph-Cut) over code-embedding similarity matrices.
 
-STM is compared against **LTM (Learned Test Minimization)**, a genetic-algorithm baseline that searches over the same similarity matrices using [pymoo](https://pymoo.org/).
+STM is compared against **LTM (Language model-based Test suite Minimization)**, a genetic-algorithm baseline that searches over the same similarity matrices using [pymoo](https://pymoo.org/).
 
 ## Quick Start
 
@@ -26,14 +26,14 @@ Run `bash run_all.sh --help` for the full list. See the sections below for what 
 
 ## Replication Package Contents
 
-- **Data** — Source code of test cases (Java test methods) for 17 projects from [Defects4J](https://github.com/rjust/defects4j), plus fault/test mappings used to compute Fault Detection Rate (FDR).
+- **Data** — Source code of test cases (Java test methods) for 16 studied projects from [Defects4J](https://github.com/rjust/defects4j), plus fault/test mappings used to compute Fault Detection Rate (FDR).
 - **Code** — Scripts to generate code embeddings, compute similarity matrices, run STM/LTM minimization, and evaluate results (FDR, Minimization Time, Time Saving Rate).
 - **Results** — Minimization and evaluation outputs, summary tables, and comparison plots for STM vs. LTM.
 - Top-level Python scripts for cross-cutting analysis (embedding comparison, scalability, bootstrap statistical tests) used to produce the paper's figures and tables.
 
 ## Data
 
-`Data/TestMethods/<Project>/<version>.csv` contains the test methods for each project version. `Data/projects.csv` lists the 17 subject projects (Chart, Cli, Closure, Codec, Collections, Compress, Csv, Gson, JacksonCore, JacksonDatabind, JacksonXml, Jsoup, JxPath, Lang, Math, Mockito, Time), and `Data/faults_tests.csv` maps each known fault to the test cases that detect it.
+`Data/TestMethods/<Project>/<version>.csv` contains the test methods for each project version, and `Data/faults_tests.csv` maps each known fault to the test cases that detect it. `Data/projects.csv` lists 17 candidate [Defects4J](https://github.com/rjust/defects4j) projects, but the study focuses on 16 of them (Chart, Cli, Codec, Collections, Compress, Csv, Gson, JacksonCore, JacksonDatabind, JacksonXml, Jsoup, JxPath, Lang, Math, Mockito, Time) — `Closure` is excluded throughout the pipeline (`maximize.sh`, `minimize.sh`, and the evaluation/comparison scripts all filter it out explicitly).
 
 Generated artifacts (not checked in) are written to:
 - `Data/Embeddings` — per-model test-method embeddings
@@ -79,7 +79,7 @@ bash evaluate.sh [approach] [submodular_function] [ltm_num_runs]
 - `submodular_function`: `facility_location`, `log_determinant`, or `graph_cut` — used for STM (default `graph_cut`)
 - `ltm_num_runs`: number of LTM runs to include, 1–10 (default `10`)
 
-This computes FDR, Minimization Time (MT), and Time Saving Rate (TSR) per project version and per project for STM (`Code/Evaluation/STM`) and LTM (`Code/Evaluation/LTM`), and writes results to `Results/STM/Evaluation` and `Results/LTM/Evaluation`. Note that per-version FDR is either 0 or 1 (whether the fault was detected), while per-project FDR is averaged across faults and ranges from 0 to 1. Run `evaluate.sh stm <function>` once per submodular function (as with maximization) so `Results/STM/Evaluation` has all three before running the Analysis Scripts — `run_all.sh` does this automatically.
+This computes FDR and Minimization Time (MT) per project version and per project for STM (`Code/Evaluation/STM`) and LTM (`Code/Evaluation/LTM`), and writes results to `Results/STM/Evaluation` and `Results/LTM/Evaluation`. Note that per-version FDR is either 0 or 1 (whether the fault was detected), while per-project FDR is averaged across faults and ranges from 0 to 1. Run `evaluate.sh stm <function>` once per submodular function (as with maximization) so `Results/STM/Evaluation` has all three before running the Analysis Scripts — `run_all.sh` does this automatically.
 
 `Code/Evaluation/Comparison` contains scripts to compare STM against LTM directly: `compare_stm_ltm.py`, `statistical_analysis.py`, `scalability_analysis.py`, `create_comparison_tables.py`, and `plot_fdr_vs_time.py`. These are not required for the Analysis Scripts below (which read `Results/STM|LTM/Evaluation` directly) and are opt-in in `run_all.sh` via `--with-comparison`; `compare_stm_ltm.py` and `plot_fdr_vs_time.py` take `<root_path> [submodular_function]`, while `statistical_analysis.py` and `create_comparison_tables.py` expect a pre-built comparison CSV (`Summary - FDR&MT&TSR - Results - STM vs LTM - <budget>% budget.csv`) as input and are meant to be run manually.
 
@@ -88,7 +88,7 @@ This computes FDR, Minimization Time (MT), and Time Saving Rate (TSR) per projec
 The top-level Python scripts aggregate results from `Results/` into the summary tables and figures used in the paper:
 
 - `generate_summary_tables.py` — Per-project FDR/MT/TSR summary tables comparing STM and LTM (`Results/Summary`).
-- `generate_unixcoder_analysis.py` / `generate_unixcoder_analysis_no_pct.py` — FDR/MT bar plots for the UniXcoder embedding model (`Results/UniXCoder_Results`).
+- `generate_unixcoder_analysis.py` — FDR/MT bar plots for the UniXcoder embedding model (`Results/UniXCoder_Results`).
 - `generate_stm_fdr_embedding_comparison.py` — Compares STM's FDR across embedding models per budget (`Results/STM_FDR_Embedding_Comparison`).
 - `generate_fdr_by_testsize.py` — Grouped bar chart of median FDR by test-suite size (Small/Medium/Large) per budget, across STM's three submodular functions and LTM.
 - `scalability.py` — FDR/time trends as a function of project size (`Results/Scalability`).

@@ -170,19 +170,11 @@ Evaluated models (all 768-dim, 512 token context):
   year={2026},
   organization={IEEE}
 }
-
-@article{mensah2026submodtso,
-  title={SubmodTSO: Effective Blackbox Test Suite Optimization using Submodular Objectives},
-  author={Mensah-Boateng, Twumasi and Yuan, Jing and Do, Hyunsook},
-  journal={IEEE Transactions on Software Engineering},
-  year={2026},
-  note={Under Review}
-}
 ```
 
 ## License
 
-This project is for research purposes. Please cite the papers if you use this code.
+This project is licensed under the [MIT License](LICENSE). Please cite the papers if you use this code.
 
 ## Contact
 

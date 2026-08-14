@@ -21,7 +21,6 @@ PLOT_SCRIPTS=(
     "generate_stm_fdr_embedding_comparison.py"
     "generate_summary_tables.py"
     "generate_unixcoder_analysis.py"
-    "generate_unixcoder_analysis_no_pct.py"
     "scalability.py"
 )
 
