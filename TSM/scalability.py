@@ -67,7 +67,7 @@ def create_scalability_plot_single(time_data, budget, out_path):
     # Colors and markers for each approach
     approaches = ["stm_fl", "stm_ld", "stm_gc", "ltm"]
     labels = ["Facility Location", "Log-Determinant", "Graph-Cut", "LTM"]
-    colors = ["#C0504D", "#4472C4", "#52C04D", "#AD4DC0"]
+    colors = ["#2ecc71", "#3498db", "#9024c2", "#e74c3c"]  # Green, Blue, Purple, Red
     markers = ['o', 's', '^', 'D']
 
     # Plot each approach with error bars
@@ -114,7 +114,7 @@ def create_scalability_plot_combined(time_data, out_path):
     # Colors and markers for each approach
     approaches = ["stm_fl", "stm_ld", "stm_gc", "ltm"]
     labels = ["Facility Location", "Log-Determinant", "Graph-Cut", "LTM"]
-    colors = ["#C0504D", "#4472C4", "#52C04D", "#AD4DC0"]
+    colors = ["#2ecc71", "#3498db", "#9024c2", "#e74c3c"]  # Green, Blue, Purple, Red
     markers = ['o', 's', '^', 'D']
 
     # Plot each budget in a separate subplot
